@@ -1,0 +1,78 @@
+name: SAFEHOOD CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safehood-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-and-quality:
+    name: Secret Scan, Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Run Secret Leak Gate
+        run: bash ./scripts/secret-scan.sh
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify TypeScript types
+        run: npm run typecheck
+
+      - name: Run ESLint zero-warning audit
+        run: npm run lint
+
+  build:
+    name: Production Build (Secrets via GitHub Secrets)
+    needs: security-and-quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        # Only browser-safe public client variables are passed to Vite.
+        # Private secrets (SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY) are
+        # intentionally excluded from frontend builds so they can never be bundled.
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: npm run build
+
+      - name: Verify no private secrets leaked into dist bundle
+        run: |
+          if grep -rnE 'SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|sb_secret_|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----' dist/; then
+            echo "Build artifact failed secret boundary verification!"
+            exit 1
+          fi
+          echo "Build artifact verified clean."
