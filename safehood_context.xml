@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project_context_override id="SAFEHOOD_COMMAND_CENTER" parent_master="SaiphHouse_Context.xml" version="1.1.0" last_audited="2026-12-17T22:54:04-05:00">
+  <metadata>
+    <owner>James Jerrell Hood (jameshood118)</owner>
+    <entity>Saiph House LLC (EIN: 42-4369705)</entity>
+    <governance_standard>S.A.F.E.H.O.O.D. v5.4.0 / Human OS Manifest v13.0.0 / WCAG 2.2 AA</governance_standard>
+    <skill_registry_ref>Sovereign-Skills (Saiph-House/Sovereign-Skills)</skill_registry_ref>
+    <repository>SAFEHOOD</repository>
+    <origin>git@github.com:jameshood118/SAFEHOOD.git</origin>
+    <local_path>/home/jameshood118/projects/SAFEHOOD</local_path>
+    <active_branch>main</active_branch>
+    <head_commit branch="main">cb8dcdc</head_commit>
+    <runtime_stack>Node.js / TypeScript / Vite / Playwright / Supabase / Ollama Modelfile</runtime_stack>
+    <governance_ref>S.A.F.E.H.O.O.D. v5.4.0 / Human OS Manifest v13.0.0 / WCAG 2.2 AA</governance_ref>
+    <current_status>ACTIVE_CORE_REPO</current_status>
+    <append_only_invariant status="ENFORCED">
+      <rule>STRICT APPEND-ONLY LOGGING: Never delete, truncate, compress, or overwrite existing XML nodes or historical registry entries during updates. Preserve all prior snapshots and append new timestamped &lt;entry&gt; blocks inside &lt;delta_log&gt; chronologically so line count and historical provenance strictly increase.</rule>
+    </append_only_invariant>
+  </metadata>
+
+  <saiph_mode_governance id="gov_safehood">
+    <purpose>Command center for the S.A.F.E.H.O.O.D. zero-trust AI governance protocol, local Ollama Modelfile runtime, and deterministic Playwright QA agent.</purpose>
+    <check_in_ritual name="Chicos_VATC_Three_Questions" replaces="Corporate_Retrospective">
+      <question order="1">What did I learn yesterday?</question>
+      <question order="2">What will I do today?</question>
+      <question order="3">Any blockers?</question>
+    </check_in_ritual>
+    <workflow_doctrine>Human-in-the-loop bare-metal terminal custody (G=1 lock). SAIPH_BASH_FIRST_RULE: Emit executable single-pass bash write commands first without pasting duplicate raw files beforehand, then provide a line-by-line audit breakdown.</workflow_doctrine>
+    <git_branch_gate>
+      <mandate>Execute Branch Gate reconciliation before starting new feature work or opening PRs.</mandate>
+      <step order="1">Fetch and prune remote refs (git fetch --all --prune) and inspect git status -s -uall, git branch -vv, and git stash list.</step>
+      <step order="2">Check open pull requests (gh pr list --state open) and list any unmerged local branches against origin/main.</step>
+      <step order="3">Fast-forward local main to origin/main (or create a dedicated feat/&lt;topic&gt; branch from origin/main) before writing code.</step>
+    </git_branch_gate>
+    <feature_exit_pr_gate>
+      <workflow_model>GitHub Flow + Atomic Vertical Slicing (one feature per branch off origin/main, merged back via PR).</workflow_model>
+      <mandate>Before concluding any feature or switching to a different repository: run repository precheck/lint gates, commit all tracked changes, push the feature branch to origin, and emit a standard GitHub / Azure DevOps Markdown PR description.</mandate>
+    </feature_exit_pr_gate>
+  </saiph_mode_governance>
+
+  <wskr_scanner_protocol version="1.0.0">
+    <designation>WSKR Scanners (seaQuest DSV Whisker / Feline and Catfish Barbel Tactile Recon)</designation>
+    <mandate>All read-only repository, filesystem, archive, and database X-ray diagnostics operate strictly as tactile WSKR probes.</mandate>
+    <rule id="WSKR-01">Strict Read-Only Sensing: Inspect directory trees, file sizes, schemas, SQLite counts, and AST shapes without mutating target files.</rule>
+    <rule id="WSKR-02">Zero-Secret Redaction Gate: Never print raw API keys, tokens, .env* secrets, or unmasked PII payloads; emit only variable names, structural shapes, counts, and hashes.</rule>
+  </wskr_scanner_protocol>
+
+  <hopper_overflow_protocol version="1.0.0">
+    <rule id="BUCKET-99">Fail closed on unrecognized data drops. Never delete or discard unparsed artifacts; route unhandled inputs into an overflow directory with byte verification until dedicated parser rules are promoted via Rule-of-3.</rule>
+  </hopper_overflow_protocol>
+
+  <toolchains_and_editors>
+    <filesystem_rule>All Linux/WSL2 repositories, virtual environments, and Git clones reside on ext4 inside /home/jameshood118/projects/ rather than /mnt/c/ to avoid 9P I/O bottlenecks and file-lock failures.</filesystem_rule>
+    <editor_lock>Configure .vscode/settings.json with UTF-8 LF line endings and workspace-scoped tooling.</editor_lock>
+  </toolchains_and_editors>
+
+  <boundaries_and_exclusions>
+    <exclusion id="excl_tjap" status="HARD_BOUNDARY">The Job Applicant Perspective (TJAP) remains strictly on Windows C:\code\ and is excluded from WSL2 automation, cleanup, or migration scripts.</exclusion>
+    <boundary id="bnd_windows_powershell" status="HYBRID_COEXISTENCE">Windows-bound GitHub repositories relying on PowerShell, .NET/C#, or Windows-native frontends remain on Windows drives; Linux-native Python, ETL, and AI orchestration reside in Ubuntu WSL2.</boundary>
+    <perimeter id="perim_ohmenrah" status="AIR_GAPPED_1_TO_1">Ohmenrah Technologies LLC (/home/jameshood118/projects/ohmenrah) maintains isolated .venv, .gitignore, and context files; never merge client NDA data into general Saiph House repositories.</perimeter>
+    <security_rule id="sec_pii_genomic_data">Block .env*, raw exports, SQLite databases, genomic files, private keys, and *:Zone.Identifier sidecars via .gitignore, scripts/secret-scan.sh, and scripts/precheck.sh.</security_rule>
+  </boundaries_and_exclusions>
+
+  <tech_stack>
+    <runtime>Node.js / TypeScript (ESM module)</runtime>
+    <dependencies>Vite, Concurrently, Supabase CLI, Playwright, Husky, ESLint, Prettier, Markdownlint</dependencies>
+    <local_llm_config>Ollama Modelfile (local runtime customization)</local_llm_config>
+    <editor_bridge>VS Code (code .) and Antigravity (antigravity .)</editor_bridge>
+  </tech_stack>
+
+  <build_and_execution status="VERIFIED">
+    <script name="dev">npm run dev</script>
+    <script name="dev_full">npm run dev:full</script>
+    <script name="secret_scan">bash scripts/secret-scan.sh</script>
+    <script name="precheck">bash scripts/precheck.sh</script>
+  </build_and_execution>
+
+  <git_internals captured_at="2026-12-17T22:54:04-05:00">
+    <origin>git@github.com:jameshood118/SAFEHOOD.git</origin>
+    <active_branch>main</active_branch>
+    <head_commit short="cb8dcdc">cb8dcdc</head_commit>
+    <working_tree_dirty>false</working_tree_dirty>
+    <commit_gpgsign>true</commit_gpgsign>
+    <branches>
+      <branch>main</branch>
+    </branches>
+    <recent_commits>
+      <commit>cb8dcdc chore(security): add secret-scan.sh and GitHub Actions CI workflow [skip-precheck]</commit>
+      <commit>b4b8ebe Revert "docs(context): restore SAIPH_HOUSE_CRM project_context_override [skip-precheck]"</commit>
+      <commit>0fbe67c docs(context): restore SAIPH_HOUSE_CRM project_context_override [skip-precheck]</commit>
+      <commit>190ddb4 style: Auto-aligned structural Trellis [skip-precheck]</commit>
+      <commit>0b073d7 Update README.md</commit>
+      <commit>baca0f6 style: Auto-aligned structural Trellis [skip-precheck]</commit>
+      <commit>bf20e6b scaffold out reviews</commit>
+    </recent_commits>
+  </git_internals>
+
+  <repository_map captured_at="2026-12-17T22:54:04-05:00" excluded_dirs=".git,.next,.pytest_cache,.ruff_cache,.venv,__pycache__,build,dist,node_modules,venv" total_dirs="34" total_files="104">
+    <directories>
+      <dir path="." file_count="31" />
+      <dir path=".gemini" file_count="1" />
+      <dir path=".github" file_count="2" />
+      <dir path=".github/workflows" file_count="1" />
+      <dir path=".google" file_count="0" />
+      <dir path=".google/gemini" file_count="1" />
+      <dir path=".husky" file_count="2" />
+      <dir path=".husky/_" file_count="17" />
+      <dir path=".vscode" file_count="2" />
+      <dir path="docs" file_count="0" />
+      <dir path="docs/bug-reports" file_count="1" />
+      <dir path="docs/qa-tasks" file_count="1" />
+      <dir path="e2e" file_count="1" />
+      <dir path="playwright-report" file_count="1" />
+      <dir path="public" file_count="1" />
+      <dir path="public/assets" file_count="3" />
+      <dir path="qa-agent" file_count="4" />
+      <dir path="qa-agent/docs" file_count="0" />
+      <dir path="qa-agent/docs/qa-tasks" file_count="1" />
+      <dir path="scripts" file_count="2" />
+      <dir path="src" file_count="5" />
+      <dir path="src/assets" file_count="1" />
+      <dir path="src/components" file_count="4" />
+      <dir path="src/hooks" file_count="1" />
+      <dir path="src/lib" file_count="1" />
+      <dir path="src/pages" file_count="8" />
+      <dir path="src/tests" file_count="0" />
+      <dir path="src/tests/quarantine" file_count="1" />
+      <dir path="src/types" file_count="1" />
+      <dir path="supabase" file_count="2" />
+      <dir path="supabase/.branches" file_count="1" />
+      <dir path="supabase/.temp" file_count="1" />
+      <dir path="supabase/snippets" file_count="5" />
+      <dir path="test-results" file_count="1" />
+    </directories>
+    <files>
+      <file path=".env" size_bytes="264" />
+      <file path=".env.local" size_bytes="427" />
+      <file path=".gitattributes" size_bytes="946" />
+      <file path=".gitignore" size_bytes="940" />
+      <file path=".markdownlint.json" size_bytes="167" />
+      <file path=".markdownlintignore" size_bytes="498" />
+      <file path=".npmrc" size_bytes="150" />
+      <file path=".prettierignore" size_bytes="1056" />
+      <file path=".prettierrc.yml" size_bytes="266" />
+      <file path="AGENTIC_PROTOCOL.md" size_bytes="3968" />
+      <file path="LICENSE" size_bytes="1070" />
+      <file path="MASTER_CONTEXT.md" size_bytes="4803" />
+      <file path="Modelfile" size_bytes="0" />
+      <file path="PilotProtocol.md" size_bytes="3968" />
+      <file path="README.md" size_bytes="7386" />
+      <file path="SAFEHOOD_MASTER_PROTOCOL.md" size_bytes="2768" />
+      <file path="analog_wasteland.json" size_bytes="1070" />
+      <file path="captains_logs_shares.json" size_bytes="1829744" />
+      <file path="context.xml" size_bytes="4138" />
+      <file path="eslint.config.cjs" size_bytes="4400" />
+      <file path="human_os_manifest.json" size_bytes="116806" />
+      <file path="index.html" size_bytes="790" />
+      <file path="package-lock.json" size_bytes="286291" />
+      <file path="package.json" size_bytes="2773" />
+      <file path="playwright.config.ts" size_bytes="889" />
+      <file path="safehood_protocol.json" size_bytes="1790" />
+      <file path="tsconfig.app.json" size_bytes="732" />
+      <file path="tsconfig.json" size_bytes="107" />
+      <file path="tsconfig.node.json" size_bytes="653" />
+      <file path="uplink.js" size_bytes="3687" />
+      <file path="vite.config.ts" size_bytes="441" />
+      <file path=".gemini/MASTER_CONTEXT.md" size_bytes="4803" />
+      <file path=".github/FUNDING.yml" size_bytes="135" />
+      <file path=".github/copilot-instructions.md" size_bytes="2075" />
+      <file path=".github/workflows/ci.yml" size_bytes="2062" />
+      <file path=".google/gemini/MASTER_CONTEXT.md" size_bytes="4803" />
+      <file path=".husky/pre-commit" size_bytes="1444" />
+      <file path=".husky/pre-push" size_bytes="26" />
+      <file path=".husky/_/.gitignore" size_bytes="1" />
+      <file path=".husky/_/applypatch-msg" size_bytes="39" />
+      <file path=".husky/_/commit-msg" size_bytes="39" />
+      <file path=".husky/_/h" size_bytes="551" />
+      <file path=".husky/_/husky.sh" size_bytes="160" />
+      <file path=".husky/_/post-applypatch" size_bytes="39" />
+      <file path=".husky/_/post-checkout" size_bytes="39" />
+      <file path=".husky/_/post-commit" size_bytes="39" />
+      <file path=".husky/_/post-merge" size_bytes="39" />
+      <file path=".husky/_/post-rewrite" size_bytes="39" />
+      <file path=".husky/_/pre-applypatch" size_bytes="39" />
+      <file path=".husky/_/pre-auto-gc" size_bytes="39" />
+      <file path=".husky/_/pre-commit" size_bytes="39" />
+      <file path=".husky/_/pre-merge-commit" size_bytes="39" />
+      <file path=".husky/_/pre-push" size_bytes="39" />
+      <file path=".husky/_/pre-rebase" size_bytes="39" />
+      <file path=".husky/_/prepare-commit-msg" size_bytes="39" />
+      <file path=".vscode/extensions.json" size_bytes="744" />
+      <file path=".vscode/settings.json" size_bytes="2198" />
+      <file path="docs/bug-reports/login-flow-syntax-fault.md" size_bytes="380" />
+      <file path="docs/qa-tasks/login-flow.md" size_bytes="181" />
+      <file path="e2e/airlock.spec.ts" size_bytes="752" />
+      <file path="playwright-report/index.html" size_bytes="528068" />
+      <file path="public/vite.svg" size_bytes="1497" />
+      <file path="public/assets/SAFEHOOD.png" size_bytes="9225337" />
+      <file path="public/assets/SAFEHOOD_small.png" size_bytes="405958" />
+      <file path="public/assets/gallerybanner.png" size_bytes="357999" />
+      <file path="qa-agent/core-io.ts" size_bytes="5240" />
+      <file path="qa-agent/golden-template.ts" size_bytes="2379" />
+      <file path="qa-agent/index.ts" size_bytes="5745" />
+      <file path="qa-agent/system-prompt.ts" size_bytes="4121" />
+      <file path="qa-agent/docs/qa-tasks/login-flow.md" size_bytes="381" />
+      <file path="scripts/precheck.sh" size_bytes="3949" />
+      <file path="scripts/secret-scan.sh" size_bytes="2787" />
+      <file path="src/App.tsx" size_bytes="3536" />
+      <file path="src/index.css" size_bytes="1154" />
+      <file path="src/main.tsx" size_bytes="1644" />
+      <file path="src/theme.ts" size_bytes="7892" />
+      <file path="src/types.ts" size_bytes="1769" />
+      <file path="src/assets/react.svg" size_bytes="4126" />
+      <file path="src/components/DataTable.tsx" size_bytes="3016" />
+      <file path="src/components/ForevergladesTerminal.tsx" size_bytes="10368" />
+      <file path="src/components/SafehoodLayout.tsx" size_bytes="5241" />
+      <file path="src/components/UplinkConsole.tsx" size_bytes="8779" />
+      <file path="src/hooks/useSafehoodAI.ts" size_bytes="1139" />
+      <file path="src/lib/supabase.ts" size_bytes="465" />
+      <file path="src/pages/AIPortal.tsx" size_bytes="8282" />
+      <file path="src/pages/Dashboard.tsx" size_bytes="11308" />
+      <file path="src/pages/FurryNodes.tsx" size_bytes="22156" />
+      <file path="src/pages/Home.tsx" size_bytes="10729" />
+      <file path="src/pages/Login.tsx" size_bytes="4450" />
+      <file path="src/pages/Manifests.tsx" size_bytes="9204" />
+      <file path="src/pages/Personnel.tsx" size_bytes="30483" />
+      <file path="src/pages/TemporalVault.tsx" size_bytes="6315" />
+      <file path="src/tests/quarantine/login-flow.spec.ts" size_bytes="3315" />
+      <file path="src/types/database.types.ts" size_bytes="15501" />
+      <file path="supabase/.gitignore" size_bytes="72" />
+      <file path="supabase/config.toml" size_bytes="14648" />
+      <file path="supabase/.branches/_current_branch" size_bytes="4" />
+      <file path="supabase/.temp/cli-latest" size_bytes="7" />
+      <file path="supabase/snippets/Untitled query 427.sql" size_bytes="23" />
+      <file path="supabase/snippets/Untitled query 764.sql" size_bytes="311" />
+      <file path="supabase/snippets/Untitled query 789.sql" size_bytes="1238" />
+      <file path="supabase/snippets/Untitled query 902.sql" size_bytes="607" />
+      <file path="supabase/snippets/Untitled query 935.sql" size_bytes="178" />
+      <file path="test-results/.last-run.json" size_bytes="45" />
+    </files>
+  </repository_map>
+
+  <ordered_execution_roadmap id="safehood_hardening_roadmap" last_updated="2026-12-17T22:54:04-05:00" status="ACTIVE">
+    <step order="1" id="STEP_01_WSKR_SCAN" status="COMPLETED">Captured 34-dir / 104-file WSKR repository_map on main (cb8dcdc), verified human_os_manifest.json is at v10.10.0 (2026-03-12), and confirmed scripts/precheck.sh is non-executable with no .git/hooks/pre-commit symlink.</step>
+    <step order="2" id="STEP_02_CONTEXT_UPGRADE" status="COMPLETED">Upgraded SAFEHOOD/context.xml from v1.0.0 to v1.1.0 with all 7 mandatory Saiph House boilerplate blocks and full repository_map.</step>
+    <step order="3" id="STEP_03_MANIFEST_AND_PRECHECK" status="NEXT_UP">Align human_os_manifest.json from v10.10.0 to v13.0.0_Saiph_Streamlined, resolve 0-byte Modelfile disposition (commit or ignore), and chmod +x scripts/precheck.sh.</step>
+  </ordered_execution_roadmap>
+
+  <active_task_stub id="TASK-SAFE-001" priority="HIGH" status="READY">
+    <title>Audit 0-byte Modelfile, Make scripts/precheck.sh Executable, and Align human_os_manifest.json to v13.0.0</title>
+    <problem_statement>Local Modelfile is 0 bytes, scripts/precheck.sh lacks +x permissions, and repo human_os_manifest.json is at v10.10.0 (2026-03-12) instead of v13.0.0_Saiph_Streamlined.</problem_statement>
+    <target_files>
+      <file>Modelfile</file>
+      <file>scripts/precheck.sh</file>
+      <file>human_os_manifest.json</file>
+    </target_files>
+    <acceptance_criteria>
+      <criterion id="AC-1">Modelfile either populated/committed cleanly or added to .gitignore.</criterion>
+      <criterion id="AC-2">human_os_manifest.json aligned with v13.0.0_Saiph_Streamlined baseline.</criterion>
+      <criterion id="AC-3">scripts/precheck.sh executable and verified alongside .husky/pre-commit.</criterion>
+    </acceptance_criteria>
+  </active_task_stub>
+
+  <backlog>
+    <item id="BL-001" priority="MEDIUM">Clarify architectural boundary between SAFEHOOD command center and saiph-house-crm.</item>
+  </backlog>
+
+  <delta_log>
+    <rule id="APPEND_ONLY">Never delete, overwrite, or truncate prior entries. Append new &lt;entry&gt; tags chronologically at the bottom of &lt;delta_log&gt;.</rule>
+    <entry commit="0b073d7" date="2026-12-12" task="Removed NTFS Zone.Identifier artifact, fast-forwarded main to 0b073d7, and initialized TJAP-aligned context.xml." />
+    <entry commit="cb8dcdc" date="2026-12-17" version="1.1.0" task="Executed WSKR-01 read-only scan (34 dirs, 104 files), upgraded context.xml with all 7 mandatory Saiph House boilerplate blocks, logged human_os_manifest.json v10.10.0 drift and 0-byte Modelfile, and queued STEP_03_MANIFEST_AND_PRECHECK." />
+  </delta_log>
+</project_context_override>
