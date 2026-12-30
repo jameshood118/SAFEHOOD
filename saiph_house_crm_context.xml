@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project_context_override id="SAFEHOOD_COMMAND_CENTER" parent_master="SaiphHouse_Context.xml" version="1.1.0" last_audited="2026-12-17T22:54:04-05:00">
+<project_context_override id="SAFEHOOD_COMMAND_CENTER" parent_master="command_center_master_context.xml" version="1.1.0" last_audited="2026-12-17T22:54:04-05:00">
   <metadata>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <entity>Saiph House LLC (EIN: 42-4369705)</entity>
@@ -269,5 +269,6 @@
     <rule id="APPEND_ONLY">Never delete, overwrite, or truncate prior entries. Append new &lt;entry&gt; tags chronologically at the bottom of &lt;delta_log&gt;.</rule>
     <entry commit="0b073d7" date="2026-12-12" task="Removed NTFS Zone.Identifier artifact, fast-forwarded main to 0b073d7, and initialized TJAP-aligned context.xml." />
     <entry commit="cb8dcdc" date="2026-12-17" version="1.1.0" task="Executed WSKR-01 read-only scan (34 dirs, 104 files), upgraded context.xml with all 7 mandatory Saiph House boilerplate blocks, logged human_os_manifest.json v10.10.0 drift and 0-byte Modelfile, and queued STEP_03_MANIFEST_AND_PRECHECK." />
-  </delta_log>
+    <entry version="1.2.0" timestamp="2026-12-30T04:29:00-05:00">Re-pointed parent_master from SaiphHouse_Context.xml to command_center_master_context.xml so load-context auto-loads the 02_masters Command Center chain; recorded PR #25 (0191afe, removed unused 0-byte Modelfile) and PR #26 (ef3b4a7, cleared critical npm audit advisories).</entry>
+</delta_log>
 </project_context_override>
